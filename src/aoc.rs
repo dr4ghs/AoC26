@@ -6,6 +6,7 @@ mod day03;
 mod day04;
 mod day05;
 mod day06;
+mod day07;
 
 pub fn day_01() -> anyhow::Result<()> {
     let input = inputs::read_lines(1)?;
@@ -49,6 +50,13 @@ pub fn day_06() -> anyhow::Result<()> {
     day06::run(input)
 }
 
+pub fn day_07() -> anyhow::Result<()> {
+    let input = inputs::read_lines(7)?;
+    
+    println!(".*. DAY 7 .*.");
+    day07::run(input)
+}
+
 pub fn all() -> anyhow::Result<()> {
     day_01()?;
     day_02()?;
@@ -56,6 +64,7 @@ pub fn all() -> anyhow::Result<()> {
     day_04()?;
     day_05()?;
     day_06()?;
+    day_07()?;
 
     Ok(())
 }
