@@ -1,7 +1,3 @@
-use std::fs;
-
-use anyhow::Ok;
-
 const WAYPOINTS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
 
 fn part_one(commands: &str) -> usize {
@@ -42,17 +38,15 @@ fn part_two(commands: &str) -> usize {
     res
 }
 
-fn main() -> anyhow::Result<()> {
-    let commands = &fs::read_to_string("./res/input.txt")?;
-    let commands = commands.trim();
+pub fn run(input: String) -> anyhow::Result<()> {
+    let commands = input.as_str();
 
     let mut steps = part_one(commands);
-
-    println!("Steps: {steps}");
+    println!("PART 1: {steps}");
 
     steps = part_two(commands);
-
-    println!("Steps: {steps}");
+    println!("PART 2: {steps}");
 
     Ok(())
 }
+

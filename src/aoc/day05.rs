@@ -1,4 +1,4 @@
-use std::{collections::HashSet, fs, os::unix::process, vec};
+use std::collections::HashSet;
 
 use regex::Regex;
 
@@ -136,10 +136,7 @@ fn part_two(buttons: &[Button], out: &mut HashSet<String>, input: String) {
     }
 }
 
-fn main() -> anyhow::Result<()> {
-    let input = &fs::read_to_string("./res/input.txt")?;
-    let input = input.trim();
-
+pub fn run(input: String) -> anyhow::Result<()> {
     let buttons: Vec<Button> = input.split(" ")
         .map(|b| Button::new(b).unwrap())
         .collect();
@@ -150,12 +147,12 @@ fn main() -> anyhow::Result<()> {
     let seq: Vec<Button> = vec![];
     part_one(&buttons, &mut set, seq, 3);
 
-    println!("Part 1: {}", set.iter().to_owned().map(|x| x.parse::<usize>().unwrap()).sum::<usize>());
+    println!("PART 1: {}", set.iter().to_owned().map(|x| x.parse::<usize>().unwrap()).sum::<usize>());
 
     set = HashSet::new();
     part_two(&buttons, &mut set, "0".to_string());
 
-    println!("Part 2: {}", set.iter().to_owned().map(|x| x.parse::<usize>().unwrap()).sum::<usize>());
+    println!("PART 2: {}", set.iter().to_owned().map(|x| x.parse::<usize>().unwrap()).sum::<usize>());
 
     Ok(())
 }
